@@ -4,6 +4,8 @@
 
 ## المرحلة الأولى: إعداد المشروع
 
+- توثيق معمارية Headless SaaS داخل ملف ARCHITECTURE.md
+- إعداد وثيقة متطلبات المنتج PRD للنسخة الأولى من النظام
 - إنشاء مشروع Django باسم booking_system
 - إعداد بيئة virtual environment
 - إعداد ملف requirements.txt
@@ -68,4 +70,3 @@
 - إنشاء API لإدارة الحجوزات
 
 التطوير سيتم لاحقًا باستخدام فرو مستقلة
-- توثيق معمارية Headless SaaS داخل ملف ARCHITECTURE.md
