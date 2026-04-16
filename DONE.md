@@ -36,3 +36,14 @@
 - [x] تثبيت أساس التفريق بين admin وstaff — عبر `Role.choices` في نموذج `User`
 - [x] مراجعة تسجيل User داخل Django admin — مُعدّ عبر `BaseUserAdmin`
 - [x] تشغيل migrations والتحقق من سلامة المشروع — `showmigrations` يظهر كل شيء `[X]`
+
+## المرحلة الخامسة: تطبيق منطق الحجز
+
+- [x] مراجعة نموذج `Booking` مقارنة مع DATABASE_DESIGN.md — متوافق بالكامل (business, service, staff, customer, start/end datetime, status, reference_code)
+- [x] التأكد من أن الحقول الأساسية للحجز موجودة — جميع الحقول المطلوبة موجودة في `bookings/models.py`
+- [x] تثبيت الحالة الافتراضية للحجز — `status = confirmed` كقيمة افتراضية
+- [x] تثبيت الرقم المرجعي الفريد للحجز — `reference_code` يُولَّد تلقائيًا عبر `uuid4().hex[:12].upper()` في `save()`
+- [x] وضع الأساس الأولي لمنع تضارب المواعيد — دالة `has_booking_conflict()` في `bookings/services.py` تتحقق من التداخل الزمني
+- [x] مراجعة تسجيل النماذج الأساسية داخل Django admin — جميع النماذج مسجّلة
+- [x] تجربة رؤية البيانات الحالية من خلال لوحة التحكم — Django admin يعمل بعد إصلاح `business = null=True` للـ superuser
+- [x] تشغيل migrations والتحقق من سلامة المشروع — migration `0003_alter_user_business` مطبّقة بنجاح
