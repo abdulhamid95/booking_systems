@@ -47,3 +47,14 @@
 - [x] مراجعة تسجيل النماذج الأساسية داخل Django admin — جميع النماذج مسجّلة
 - [x] تجربة رؤية البيانات الحالية من خلال لوحة التحكم — Django admin يعمل بعد إصلاح `business = null=True` للـ superuser
 - [x] تشغيل migrations والتحقق من سلامة المشروع — migration `0003_alter_user_business` مطبّقة بنجاح
+
+## المرحلة السادسة: بناء واجهة برمجة التطبيقات API
+
+- [x] تثبيت Django REST Framework وإضافته إلى المشروع — `djangorestframework==3.15.2` + `djangorestframework-simplejwt==5.3.1` + `django-cors-headers==4.4.0` مثبّتة ومسجّلة في `INSTALLED_APPS`
+- [x] تجهيز الإعدادات الأساسية الخاصة بالـ API — `APPEND_SLASH = False`، `CORS_ALLOW_ALL_ORIGINS = True`، `CorsMiddleware` في أعلى `MIDDLEWARE`، `ALLOWED_HOSTS = ['localhost', '127.0.0.1']`
+- [x] إنشاء serializers للنماذج الأساسية — `RegisterBusinessSerializer` (Business+User atomically)، `ServiceSerializer`، `StaffSerializer`+`WorkingHoursSerializer`+`StaffServiceSerializer`+`CreateStaffSerializer`، `BookingSerializer`+`CreateBookingSerializer` (Guest Booking مع تحقق كامل من القيود)
+- [x] إنشاء endpoints أولية للمنشآت والخدمات والموظفين والحجوزات — 16 endpoint موزّعة على `users/views.py`، `services/views.py`، `staff/views.py`، `bookings/views.py`؛ مع `urls.py` لكل تطبيق مربوطة في `booking_system/urls.py`
+- [x] تقييد الوصول إلى البيانات بحسب المستخدم والمنشأة — `IsBusinessAdmin` في `users/permissions.py` تشترط `role=admin + business_id != None`؛ جميع الـ admin views تفلتر بـ `request.user.business`؛ public views تستخدم `business_id` من الـ URL
+- [x] مراجعة صلاحيات الـ API — Admin endpoints: `401` بدون JWT، `403` لمستخدم بدون business؛ Public endpoints: متاحة دون مصادقة؛ اختبارات APIClient تؤكد الصحة
+- [x] تجربة أولية للـ API والتأكد من أنها تعمل — اختبارات shell باستخدام `APIClient` أكّدت سلوك الصلاحيات لجميع الـ endpoints
+- [x] التحقق من سلامة المشروع بعد إضافة الـ API — `python manage.py check` يُرجع 0 أخطاء
