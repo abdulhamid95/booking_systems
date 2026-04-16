@@ -17,4 +17,5 @@ class UserAdmin(BaseUserAdmin):
         (None, {"fields": ("email", "password1", "password2", "role", "business")}),
     )
     search_fields = ("email",)
+    list_filter = ("role", "is_active", "business")
     filter_horizontal = ("groups", "user_permissions")

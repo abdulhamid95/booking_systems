@@ -17,6 +17,8 @@ class BookingAdmin(admin.ModelAdmin):
     list_filter = ("status", "business")
     search_fields = ("reference_code", "customer__email")
     readonly_fields = ("reference_code", "created_at")
+    date_hierarchy = "start_datetime"
+    ordering = ("-start_datetime",)
 
     def save_model(self, request, obj, form, change):
         try:
