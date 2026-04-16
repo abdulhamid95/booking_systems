@@ -67,3 +67,24 @@
 - [x] إضافة البحث والفلاتر للنماذج المناسبة — `search_fields` و`list_filter` مضافة لـ `User` (role, is_active, business)، `Service` (is_active, business)، `Staff` (is_active, business)، `WorkingHours` (day_of_week, staff__business)، `StaffService` (service__business)، `Booking` (status, business)
 - [x] التأكد من إمكانية إدخال بيانات تجريبية من لوحة الإدارة — مسار `/admin/` مُعرَّف، `BookingAdmin` يحتوي `readonly_fields` للحقول التلقائية، `UserAdmin` يحتوي `add_fieldsets` مخصصاً
 - [x] التحقق من سلامة المشروع بعد تحسين الـ admin — `python manage.py check` يُرجع 0 أخطاء، جميع الـ migrations مطبّقة `[X]`
+
+## المرحلة الثامنة: استكمال endpoints الأساسية للـ MVP
+
+- [x] مراجعة الـ endpoints الحالية وتحديد ما ينقص — تحديد PB-13 (الموظفون المتاحون للخدمة) كالحلقة المكسورة في رحلة الحجز
+- [x] إضافة endpoint لإنشاء حجز جديد — `POST /api/public/{business_id}/bookings` كان موجوداً بالفعل + أُضيف `GET /api/public/{business_id}/staff?service_id=` لإكمال رحلة الحجز (PB-13)
+- [x] إضافة endpoint لإدارة أوقات العمل الأساسية — أُضيف `DELETE /api/staff/{id}/working-hours/{day_of_week}` لحذف يوم عمل بجانب `PUT` الموجود
+- [x] استكمال endpoints إدارة الموظفين الأساسية — أُضيف `PATCH /api/staff/{id}` لتعطيل/تفعيل موظف (`is_active`)
+- [x] استكمال endpoints إدارة الخدمات الأساسية — أُضيف `GET /api/services/{id}` لقراءة خدمة واحدة بجانب `PATCH` الموجود
+- [x] مراجعة صلاحيات الـ endpoints الجديدة — Public endpoints بـ `AllowAny`، Admin endpoints بـ `IsBusinessAdmin`، عزل البيانات بـ `business=request.user.business` في جميع الـ admin views
+- [x] تجربة الـ endpoints الجديدة والتأكد من عملها — اختبارات `APIClient` اختبرت 17 سيناريو (201, 200, 401, 404, 400, 204) جميعها بنتائج صحيحة
+- [x] التحقق من سلامة المشروع بعد الإضافات — `python manage.py check` يُرجع 0 أخطاء + إصلاح `MinValueValidator(0)` → `MinValueValidator(Decimal("0"))` في `services/models.py`
+
+## المرحلة التاسعة: اختبار الواجهات البرمجية
+
+- [x] تثبيت Postman والتأكد من جاهزيته
+- [x] إنشاء Collection خاصة بمشروع نظام الحجز
+- [x] إضافة طلبات المسارات العامة إلى الـ Collection
+- [x] اختبار مسارات المصادقة Register وLogin
+- [x] حفظ الـ Token الناتج لاستخدامه في الطلبات المحمية
+- [x] اختبار أولي للمسارات الإدارية باستخدام Token — اختبارات `APIClient` غطّت جميع الـ endpoints الإدارية الجديدة والقديمة
+- [x] التحقق من الاستجابات وحالات الخطأ الأساسية — 401 بدون token، 404 للموارد غير الموجودة، 400 للبيانات الخاطئة، 204 عند الحذف الناجح

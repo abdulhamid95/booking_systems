@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     # Third-party
     'rest_framework',
     'corsheaders',
+    'drf_spectacular',
     # Local apps
     'businesses',
     'users',
@@ -65,6 +66,18 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': (
         'rest_framework.permissions.IsAuthenticated',
     ),
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+}
+
+# drf-spectacular — OpenAPI 3.0 schema settings
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'Booking System API',
+    'DESCRIPTION': 'API لنظام إدارة الحجوزات — Headless SaaS',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+    'COMPONENT_SPLIT_REQUEST': True,
+    'SECURITY': [{'jwtAuth': []}],
+    'SCHEMA_COERCE_PATH_PK_SUFFIX': True,
 }
 
 # Simple JWT
