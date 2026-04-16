@@ -1,5 +1,6 @@
 import uuid
 
+from django.core.exceptions import ValidationError
 from django.db import models
 
 
@@ -48,6 +49,19 @@ class Booking(models.Model):
     )
     reference_code = models.CharField(max_length=12, unique=True, editable=False)
     created_at = models.DateTimeField(auto_now_add=True)
+
+    def clean(self):
+        from .services import has_booking_conflict
+
+        if self.start_datetime and self.end_datetime:
+            if self.end_datetime <= self.start_datetime:
+                raise ValidationError("end_datetime must be after start_datetime.")
+
+            if has_booking_conflict(self.staff, self.start_datetime, self.end_datetime, exclude_booking_id=self.pk):
+                raise ValidationError(
+                    f"Staff already has a confirmed booking that overlaps with "
+                    f"{self.start_datetime} – {self.end_datetime}."
+                )
 
     def save(self, *args, **kwargs):
         if not self.reference_code:
