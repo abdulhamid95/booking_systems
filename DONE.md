@@ -58,3 +58,12 @@
 - [x] مراجعة صلاحيات الـ API — Admin endpoints: `401` بدون JWT، `403` لمستخدم بدون business؛ Public endpoints: متاحة دون مصادقة؛ اختبارات APIClient تؤكد الصحة
 - [x] تجربة أولية للـ API والتأكد من أنها تعمل — اختبارات shell باستخدام `APIClient` أكّدت سلوك الصلاحيات لجميع الـ endpoints
 - [x] التحقق من سلامة المشروع بعد إضافة الـ API — `python manage.py check` يُرجع 0 أخطاء
+
+## المرحلة السابعة: تهيئة لوحة إدارة Django
+
+- [x] مراجعة تسجيل النماذج الأساسية داخل Django admin — جميع النماذج مسجّلة: `Business`, `User`, `Service`, `Staff`, `WorkingHours`, `StaffService`, `Customer`, `Booking`
+- [x] تحسين عرض القوائم الأساسية داخل admin — أضيف `ordering = ("-created_at",)` لـ `BusinessAdmin`، و`date_hierarchy = "start_datetime"` + `ordering = ("-start_datetime",)` لـ `BookingAdmin`
+- [x] إضافة الحقول المهمة إلى list_display للنماذج الأساسية — جميع النماذج تعرض الحقول الجوهرية (الاسم، البريد، الحالة، التاريخ، المنشأة...)
+- [x] إضافة البحث والفلاتر للنماذج المناسبة — `search_fields` و`list_filter` مضافة لـ `User` (role, is_active, business)، `Service` (is_active, business)، `Staff` (is_active, business)، `WorkingHours` (day_of_week, staff__business)، `StaffService` (service__business)، `Booking` (status, business)
+- [x] التأكد من إمكانية إدخال بيانات تجريبية من لوحة الإدارة — مسار `/admin/` مُعرَّف، `BookingAdmin` يحتوي `readonly_fields` للحقول التلقائية، `UserAdmin` يحتوي `add_fieldsets` مخصصاً
+- [x] التحقق من سلامة المشروع بعد تحسين الـ admin — `python manage.py check` يُرجع 0 أخطاء، جميع الـ migrations مطبّقة `[X]`
